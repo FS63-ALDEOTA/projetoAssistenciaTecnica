@@ -1,6 +1,5 @@
 import { DataTypes } from 'sequelize'
 import sequelize from '../db.js'
-import Enderecos from './Enderecos.js';
 
 const Clientes = sequelize.define(
   'Clientes',
@@ -47,7 +46,5 @@ const Clientes = sequelize.define(
      timestamps: false
   },
 );
-
-Clientes.belongsTo(Enderecos)
 
 export default Clientes

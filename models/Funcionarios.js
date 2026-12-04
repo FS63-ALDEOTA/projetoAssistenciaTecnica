@@ -1,5 +1,8 @@
 import { DataTypes } from "sequelize";
 import sequelize from '../db.js'
+import Enderecos from "./Enderecos.js";
+import Cargos from "./Cargos.js";
+
 const Funcionarios = sequelize.define(
     'Funcionarios',
     {

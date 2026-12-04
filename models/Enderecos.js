@@ -1,10 +1,7 @@
-import Clientes from './Clientes.js';
-import Funcionarios from './Funcionarios.js';
+import { DataTypes } from 'sequelize';
+import sequelize from '../db.js';
 
-const { DataTypes } = require('sequelize');
-const sequelize = require('../db.js');
-
-const Endereco = sequelize.define('Enderecos', {  
+const Enderecos = sequelize.define('Enderecos', {  
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -35,15 +32,6 @@ const Endereco = sequelize.define('Enderecos', {
 }, {
     tableName: 'enderecos',
     timestamps: false
-});
-
-
-Endereco.hasOne(Clientes, {
-    foreignKey: 'endereco_id',
-});
-
-Endereco.hasOne(Funcionarios, {
-    foreignKey: 'endereco_id',
 });
 
 export default Enderecos;

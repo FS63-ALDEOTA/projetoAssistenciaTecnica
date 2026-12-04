@@ -1,5 +1,6 @@
 import { DataTypes } from "sequelize";
-import sequelize from "../db";
+import sequelize from "../db.js";
+
 const Roles = sequelize.define(
     'Roles',{
     id:{
@@ -17,6 +18,4 @@ const Roles = sequelize.define(
     timestamps: false
 });
 
-Roles.hasMany(Usuario, {
-    foreignKey: 'usuario_id'
-})
+export default Roles

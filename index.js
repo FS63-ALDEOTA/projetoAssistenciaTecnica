@@ -8,6 +8,7 @@ import funcionariosRoute from './routes/funcionariosRoute.js'
 import ordemServicosRoute from './routes/ordemServicosRoute.js'
 import servicosRoute from './routes/servicosRoute.js'
 import itensOrdemServicosRoute from './routes/itensOrdemServicosRoute.js'
+import usuariosRoute from './routes/usuariosRoute.js'
 import client from './db.js'
 
 const app = express()
@@ -19,6 +20,7 @@ app.use(express.json()) // converte as funções do express para objeto e usa
 app.get("/", (req, res)=> {
     res.send("Online")
 })
+app.use("/auth", usuariosRoute)
 app.use("/clientes",  clientesRoute)
 app.use("/funcionarios", funcionariosRoute)
 app.use("/equipamentos", equipamentosRoute)

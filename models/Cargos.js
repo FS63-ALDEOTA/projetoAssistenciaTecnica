@@ -1,6 +1,5 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../db.js';
-import Funcionarios from './Funcionarios.js';
 
 const Cargos = sequelize.define('Cargos', {
     id: {
@@ -15,11 +14,6 @@ const Cargos = sequelize.define('Cargos', {
 }, {
     tableName: 'cargos',
     timestamps: false
-});
-
-
-Cargos.hasMany(Funcionarios, {
-    foreignKey: 'cargo_id',
 });
 
 
