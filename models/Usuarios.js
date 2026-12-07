@@ -14,7 +14,7 @@ const Usuarios = sequelize.define('Usuarios', {
     allowNull: false,
   },
   senha: {
-    type: DataTypes.STRING(15),
+    type: DataTypes.STRING(255),
     allowNull: false,
   },
   role_id: {

@@ -1,10 +1,9 @@
 import { DataTypes } from 'sequelize';
 import sequelize from '../db.js';
-import Cliente from './Cliente.js';
-import Marca from './Marca.js';
-import Tipo from './Tipo.js';
-import OrdemServico from './OrdemServico.js';
-import EquipamentoOS from './EquipamentoOS.js';
+import Clientes from './Clientes.js';
+import Marcas from './Marcas.js';
+import Tipos from './Tipos.js';
+import EquipamentosOS from './EquipamentosOS.js';
 
 const Equipamentos = sequelize.define('Equipamentos', {
     id: {
@@ -51,28 +50,22 @@ const Equipamentos = sequelize.define('Equipamentos', {
 
 
 // Cliente 1:N Equipamentos
-Equipamentos.belongsTo(Cliente, {
+Equipamentos.belongsTo(Clientes, {
     foreignKey: 'cliente_id',
 });
 
 
 // Marca 1:N Equipamentos
-Equipamentos.belongsTo(Marca, {
+Equipamentos.belongsTo(Marcas, {
     foreignKey: 'marca_id',
 });
 
 
 // Tipo 1:N Equipamentos
-Equipamentos.belongsTo(Tipo, {
+Equipamentos.belongsTo(Tipos, {
     foreignKey: 'tipo_id',
 });
 
-// Equipamento N:M OrdemServico
-Equipamentos.belongsToMany(OrdemServico, {
-    through: EquipamentoOS,
-    foreignKey: 'equipamento_id',
-    otherKey: 'os_id',
-});
 
 
 

@@ -1,7 +1,7 @@
-import Equipamentos from './Equipamentos.js';
 
-const { DataTypes } = require('sequelize');
-const sequelize = require('../db.js'); 
+
+import { DataTypes } from 'sequelize';
+import sequelize from '../db.js';
 
 const Marcas = sequelize.define('Marcas', {
   id: {
@@ -19,8 +19,5 @@ const Marcas = sequelize.define('Marcas', {
   timestamps: false 
 });
 
-Marcas.hasMany(Equipamentos,{
-    foreignKey: 'marca_id',
-})
 
 export default Marcas;

@@ -2,6 +2,8 @@ import { DataTypes } from 'sequelize';
 import sequelize from '../db.js'
 import Clientes from './Clientes.js';
 import Funcionarios from './Funcionarios.js';
+import Equipamentos from './Equipamentos.js';
+import Status from "./Status.js";
 const OrdemServico = sequelize.define('OrdemServico', {
   id: {
     type: DataTypes.INTEGER,

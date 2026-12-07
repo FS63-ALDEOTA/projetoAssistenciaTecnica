@@ -5,7 +5,7 @@ import Funcionarios from './Funcionarios.js';
 import Servicos from './Servicos.js';
 import Status from './Status.js';
 
-const EquipamentoOS = sequelize.define('EquipamentoOS', {
+const EquipamentosOS = sequelize.define('EquipamentosOS', {
     id: {
         type: DataTypes.INTEGER,
         primaryKey: true,
@@ -40,22 +40,22 @@ const EquipamentoOS = sequelize.define('EquipamentoOS', {
 });
 
 
-EquipamentoOS.belongsTo(Equipamentos, {
+EquipamentosOS.belongsTo(Equipamentos, {
     foreignKey: 'equipamento_id',
 });
 
 
-EquipamentoOS.belongsTo(Status, {
+EquipamentosOS.belongsTo(Status, {
     foreignKey: 'status_id',
 });
 
-EquipamentoOS.belongsTo(Funcionarios, {
+EquipamentosOS.belongsTo(Funcionarios, {
     foreignKey: 'funcionario_id',
 });
 
-EquipamentoOS.belongsTo(Servicos, {
+EquipamentosOS.belongsTo(Servicos, {
     foreignKey: 'servico_id',
 });
 
 
-export default EquipamentoOS;
+export default EquipamentosOS;

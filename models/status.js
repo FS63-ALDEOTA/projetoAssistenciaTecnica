@@ -1,5 +1,5 @@
-const { DataTypes } = require('sequelize');
-const sequelize = require('../db.js'); 
+import { DataTypes } from 'sequelize';
+import sequelize from '../db.js';
 
 const Status = sequelize.define('Status', {
   id: {
@@ -17,9 +17,6 @@ const Status = sequelize.define('Status', {
   timestamps: false
 });
 
-Status.hasMany(Equipamentos,{
-    foreignKey: 'marca_id',
-})
 
 
 export default Status;

@@ -1,6 +1,5 @@
 import {DataTypes} from 'sequelize';
 import sequelize from '../db.js'
-import Equipamentos from './Equipamentos.js'
 
 const Tipos = sequelize.define('Tipos', {
   id: {
@@ -19,9 +18,5 @@ const Tipos = sequelize.define('Tipos', {
   timestamps: false
 }
 );
-
-Tipos.hasMany(Equipamentos, {
-  foreignKey: "tipo_id"
-})
 
 export default Tipos

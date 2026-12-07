@@ -10,12 +10,7 @@ const usuarioExiste = await usuariosRepository.buscarUmUsuario(dados.usuario)
      error.status = 409 //conflict
      throw error
   }
-  const senhaCriptografada = await bcrypt.hash(dados.senha, process.env.BCRYPT_ROUNDS, (err, senhaHash) => {
-        if (err) {
-            throw new Error("Erro na requisição")
-        }
-    return senhaHash
-  })
+  const senhaCriptografada = await bcrypt.hash(dados.senha, Number(process.env.BCRYPT_ROUNDS))
   console.log("Passou da criptografia")
   console.log("Senha criptografada: ", senhaCriptografada)
   const usuarioCriado = await usuariosRepository.createUsuario(dados.usuario, senhaCriptografada, dados.role_id)
