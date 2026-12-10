@@ -6,8 +6,8 @@ const router = Router()
 
 router.get("/", equipamentosController.getEquipamentosByClient);
 router.get("/:id", equipamentosController.getEquipamentoById);
-router.put("/", equipamentosController.createEquipamento);
-router.post("/:id", equipamentosController.updateEquipamento);
+router.post("/", equipamentosController.createEquipamento);
+router.put("/:id", equipamentosController.updateEquipamento);
 router.delete("/:id", equipamentosController.deleteEquipamento);
 
 export default router
