@@ -3,7 +3,6 @@ import sequelize from '../db.js';
 import Clientes from './Clientes.js';
 import Marcas from './Marcas.js';
 import Tipos from './Tipos.js';
-import EquipamentosOS from './EquipamentosOS.js';
 
 const Equipamentos = sequelize.define('Equipamentos', {
     id: {
