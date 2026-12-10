@@ -13,11 +13,8 @@ const usuarioExiste = await usuariosRepository.buscarUmUsuario(dados.usuario)
   const senhaCriptografada = await bcrypt.hash(dados.senha, Number(process.env.BCRYPT_ROUNDS))
   console.log("Passou da criptografia")
   console.log("Senha criptografada: ", senhaCriptografada)
-  const usuarioCriado = await usuariosRepository.createUsuario(dados.usuario, senhaCriptografada, dados.role_id)
-  return {
-    user_id: usuarioCriado.id,
-    username: usuarioCriado.usuario
-  }
+    return await usuariosRepository.createUsuario(dados.usuario, senhaCriptografada, dados.role_id)
+ 
 }
 
 const loginUsuario = async (dados) => {
@@ -38,7 +35,8 @@ const usuarioExiste = await usuariosRepository.buscarUmUsuario(dados.usuario)
   return {
     token,
     user: {
-        usuario: usuarioExiste.usuario
+        usuario: usuarioExiste.usuario,
+        role_id: usuarioExiste.role_id
     }
   }
 

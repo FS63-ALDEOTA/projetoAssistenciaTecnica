@@ -1,5 +1,12 @@
 import * as clientesRepository from '../repositories/clientesRepository.js'
 
+
+const getClientes = async () => {
+    return await clientesRepository.getClientes()
+}
+
+
+
 const createCliente = async ({nome, cpf, email, telefone, endereco_id}) => {
     // Lógica : Verificar se cliente já está cadastro para não ter duplicidade
     const cliente = await clientesRepository.getClientByEmail(email)
@@ -14,5 +21,6 @@ const createCliente = async ({nome, cpf, email, telefone, endereco_id}) => {
 }
 
 export {
-    createCliente
+    createCliente,
+    getClientes
 }

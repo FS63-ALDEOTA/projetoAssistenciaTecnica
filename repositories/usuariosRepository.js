@@ -1,9 +1,5 @@
 import Usuarios from "../models/Usuarios.js"
 
-const createUsuario = async (usuario, senha, role_id) => {
-    return await Usuarios.create({usuario, senha, role_id})
-}
-
 
 const buscarUmUsuario = async (usuario) => {
  return await Usuarios.findOne({
@@ -11,6 +7,15 @@ const buscarUmUsuario = async (usuario) => {
         usuario
     }
  })
+}
+
+
+const createUsuario = async (usuario, senha, role_id) => {
+    const user = await Usuarios.create({usuario, senha, role_id})
+    return {
+        id: user.id,
+        usuario: user.usuario
+    }
 }
 
 export {

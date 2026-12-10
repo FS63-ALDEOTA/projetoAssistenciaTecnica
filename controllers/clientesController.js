@@ -3,8 +3,8 @@ import * as clientesService from '../services/clientesService.js'
 
 const getClientes = async (req, res) => {
     try {
-        const clientes = await client.query('SELECT * FROM clientes')
-        return res.status(200).send(clientes.rows)
+        const clientes = await clientesService.getClientes()
+        return res.status(200).send(clientes)
     } catch (error) {
         return res.status(500).send("Erro na requisição", error)
     }

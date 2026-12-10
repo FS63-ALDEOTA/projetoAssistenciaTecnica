@@ -8,7 +8,10 @@ import { Router } from "express"
 // } from "../controllers/clientesController"
 
 import * as clienteController from "../controllers/clientesController.js"
+import authMiddleware from "../middlewares/authMiddleware.js"
 const router = Router()
+
+router.use(authMiddleware)
 
 router.get("/", clienteController.getClientes)
 router.get("/:id", clienteController.getClienteById)
