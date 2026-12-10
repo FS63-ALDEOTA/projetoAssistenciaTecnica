@@ -1,7 +1,7 @@
 import * as servicosRepository from "../repositories/servicosRepository.js"
 
-const createServico = async ({descricao}) => {
-    const servico = await servicosRepository.getServicoByDescricao(descricao)
+const createServicos = async ({descricao}) => {
+    const servico = await servicosRepository.getServicosByDescricao(descricao)
     console.log(servico.length > 0)
     if (servico.length > 0) {
         console.log("Entrou no if do 409")
@@ -13,5 +13,5 @@ const createServico = async ({descricao}) => {
 }
 
 export {
-    createServico
+    createServicos
 }
