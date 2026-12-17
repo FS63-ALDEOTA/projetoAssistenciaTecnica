@@ -1,3 +1,5 @@
+import * as equipamentosRepository from "../repositories/equipamentosRepository.js"
+
 const getEquipamentosByClient = (req, res) => {
     try {
         return res.status(200).send("Busca todos os equipamentos pelo Id do cliente.");
@@ -18,11 +20,26 @@ const getEquipamentoById = async (req, res) => {
 
 const createEquipamento = async (req, res) => {
     try {
-        const {cliente_id, tipo_id, marca_id, cor, tamanho, ano, serie, observacao} = req.body
-        const equipamentos = await client.query('INSERT INTO equipamentos (cliente_id, tipo_id, marca_id, cor, tamanho, ano, serie, observacao) VALUES ($1, $2, $3, $4, $5, $6, $7, $8)', [cliente_id, tipo_id, marca_id, cor, tamanho, ano, serie, observacao])
-        return res.status(201).send(equipamentos.rows);
+        const { cliente_id, tipo_id, marca_id, cor, tamanho, ano, serie, descricao } = req.body || {}
+        const ids = [cliente_id, tipo_id, marca_id]
+        if (!ids.every((id) => Number.isInteger(Number(id)) && Number(id) > 0)) {
+            return res.status(400).send({ mensagem: "cliente_id, tipo_id e marca_id são obrigatórios e devem ser números válidos." })
+        }
+
+        const equipamento = await equipamentosRepository.createEquipamento({
+            cliente_id: Number(cliente_id),
+            tipo_id: Number(tipo_id),
+            marca_id: Number(marca_id),
+            cor,
+            tamanho,
+            ano,
+            serie,
+            descricao
+        })
+        return res.status(201).json(equipamento)
     } catch (error) {
-        return res.status(500).send("Erro na requisição.", error)
+        console.error("Erro ao criar equipamento:", error)
+        return res.status(500).send({ mensagem: "Erro ao criar equipamento." })
     }
 }
 
@@ -47,5 +64,5 @@ export {
     getEquipamentoById,
     createEquipamento,
     updateEquipamento,
-    deleteEquipamento
+    deleteEquipamento,
 }
