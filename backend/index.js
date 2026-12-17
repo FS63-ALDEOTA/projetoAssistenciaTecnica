@@ -10,12 +10,15 @@ import servicosRoute from './routes/servicosRoute.js'
 import itensOrdemServicosRoute from './routes/itensOrdemServicosRoute.js'
 import usuariosRoute from './routes/usuariosRoute.js'
 import client from './db.js'
+import cors from 'cors'
 
 const app = express()
 
 // função que usa alguma condição
 app.use(express.json()) // converte as funções do express para objeto e usa
-
+app.use(cors({
+    origin: "http://localhost:5173"
+}))
 // função que chama API passando requisição com regras de :método e rota
 app.get("/", (req, res)=> {
     res.send("Online")

@@ -24,7 +24,6 @@ const Pagamento = sequelize.define("Pagamento",{
     data_vencimento:{
         type: DataTypes.DATE,
         allowNull: false,
-        defaultValue: DataTypes.NOW
     },
     pago_em:{
         type: DataTypes.DATE,

@@ -31,7 +31,7 @@ const usuarioExiste = await usuariosRepository.buscarUmUsuario(dados.usuario)
      error.status = 401 //non-authorized
      throw error
   }
-  const token = jwt.sign({id: usuarioExiste.id,usuario: usuarioExiste.usuario}, process.env.JWT_SECRET, {expiresIn: "2m"})
+  const token = jwt.sign({id: usuarioExiste.id,usuario: usuarioExiste.usuario}, process.env.JWT_SECRET, {expiresIn: "1h"})
   return {
     token,
     user: {

@@ -1,8 +1,13 @@
 import Clientes from "../models/Clientes.js"
+import Enderecos from "../models/Enderecos.js"
 
 
 const getClientes = async () => {
-   return await Clientes.findAll()
+   return await Clientes.findAll({
+    include: {
+        model: Enderecos
+    }
+   })
 }
 
 const getClientByEmail = async (email) => {
