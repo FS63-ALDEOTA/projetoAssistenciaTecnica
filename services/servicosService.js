@@ -1,17 +1,42 @@
 import * as servicosRepository from "../repositories/servicosRepository.js"
 
-const createServicos = async ({descricao}) => {
+const getServicos = async () => {
+    return await servicosRepository.getServicos()
+}
+
+const getServicosById = async (id) => {
+    return await servicosRepository.getServicosById(id)
+}
+
+const createServico = async ({ descricao }) => {
+
     const servico = await servicosRepository.getServicosByDescricao(descricao)
-    console.log(servico.length > 0)
+
     if (servico.length > 0) {
-        console.log("Entrou no if do 409")
         const error = new Error("Serviço já existe")
         error.status = 409
         throw error
     }
-    await servicosRepository.createServico({descricao})
+
+    return await servicosRepository.createServico({ descricao })
+}
+
+const updateServico = async (id, descricao) => {
+
+    const servico = await servicosRepository.getServicosById(id)
+
+    if (!servico) {
+        const error = new Error("Serviço não encontrado")
+        error.status = 404
+        throw error
+    }
+
+    return await servicosRepository.updateServico(id, descricao)
 }
 
 export {
-    createServicos
+    getServicos,
+    getServicosById,
+    createServico,
+    updateServico
 }
